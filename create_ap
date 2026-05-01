@@ -1107,7 +1107,48 @@ for ((i=0; i<$#; i++)); do
     fi
 done
 
-GETOPT_ARGS=$(getopt -o hc:w:g:de:nm: -l "help","hidden","hostapd-debug:","hostapd-timestamps","redirect-to-localhost","mac-filter-accept:","mac-filter-deny:","isolate-clients","ieee80211n","ieee80211ac","ht_capab:","vht_capab:","no-virt","fix-unmanaged","country:","timezone","gps:","freq-band:","mac:","dhcp-dns:","dhcp-dns6:","daemon","pidfile:","logfile:","stop:","list","list-running","list-clients:","version","psk","no-dns","no-dnsmasq","ipv6","mkconfig:","config:","wps","wps-pbc:","wps-pin:","metered","wep" -n "$PROGNAME" -- "$@")
+GETOPT_ARGS=$(getopt -n "$PROGNAME" -o hc:w:g:de:nm: \
+-l help \
+-l hidden \
+-l hostapd-debug: \
+-l hostapd-timestamps \
+-l redirect-to-localhost \
+-l mac-filter-accept: \
+-l mac-filter-deny: \
+-l isolate-clients \
+-l ieee80211n \
+-l ieee80211ac \
+-l ht_capab: \
+-l vht_capab: \
+-l no-virt \
+-l fix-unmanaged \
+-l country: \
+-l timezone \
+-l gps: \
+-l freq-band: \
+-l mac: \
+-l dhcp-dns: \
+-l dhcp-dns6: \
+-l daemon \
+-l pidfile: \
+-l logfile: \
+-l stop: \
+-l list \
+-l list-running \
+-l list-clients: \
+-l version \
+-l psk \
+-l no-dns \
+-l no-dnsmasq \
+-l ipv6 \
+-l mkconfig: \
+-l config: \
+-l wps \
+-l wps-pbc: \
+-l wps-pin: \
+-l metered \
+-l wep \
+-- "$@")
 [[ $? -ne 0 ]] && exit 1
 eval set -- "$GETOPT_ARGS"
 
